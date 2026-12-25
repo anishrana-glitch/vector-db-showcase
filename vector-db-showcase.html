@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>VectorDB — Project Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#080b16;--panel:#101629;--panel2:#121d35;--line:rgba(157,178,220,.14);--text:#eef3ff;--muted:#9aa8c4;--cyan:#69e2e8;--violet:#a78bfa;--blue:#78a9ff;--green:#75e0b0;--orange:#ffbd7a;--shadow:0 24px 80px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(87,75,190,.18),transparent 34%),radial-gradient(ellipse at 5% 28%,rgba(35,155,176,.10),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.mono{font-family:"DM Mono",monospace;color:var(--cyan);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:700;font-size:1.1rem}.brandmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5ce1e6,#8878f5);display:grid;place-items:center;color:#07111d;box-shadow:0 0 28px #5ce1e633}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:.88rem}.navlinks a:hover{color:var(--cyan)}.hero{padding:92px 0 70px;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(105,226,232,.25);background:rgba(105,226,232,.07);padding:7px 12px;border-radius:99px;color:#b7f7f5;font-size:.78rem}.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px #75e0b01c}.hero h1{font:700 clamp(2.7rem,6vw,5.2rem)/1.02 "Space Grotesk";letter-spacing:-.055em;margin:22px 0}.grad{background:linear-gradient(100deg,#f5f8ff 12%,#80e9e7 55%,#aa91ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.08rem;max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:12px;font-weight:700;font-size:.9rem;border:1px solid var(--line);background:#17213a}.btn.primary{background:linear-gradient(110deg,#6de1e3,#9b8bff);color:#07111d;border:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.chip{font: .73rem "DM Mono";color:#bdc9e1;border:1px solid var(--line);padding:6px 10px;border-radius:7px;background:#ffffff05}.hero-visual{position:relative;border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(145deg,#151f39dd,#0c1223);box-shadow:var(--shadow);overflow:hidden}.hero-visual:before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-120px;background:#8b7cff2a;filter:blur(60px)}.visual-top{display:flex;justify-content:space-between;color:var(--muted);font: .72rem "DM Mono";margin-bottom:20px}.graph{width:100%;height:auto;position:relative}.graph text{font-family:"DM Mono";fill:#aebbd5;font-size:10px}.graph .edge{stroke:#6387b9;stroke-width:1.3;opacity:.45}.graph .edge.hot{stroke:#6ce2e4;opacity:.9;stroke-width:2}.graph .node{fill:#192846;stroke:#6b9ac8;stroke-width:1.2}.graph .node.active{fill:#244a62;stroke:#75e5e4;stroke-width:2}.graph .node.purple{fill:#302854;stroke:#a78bfa}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.72rem;margin-top:8px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}section{padding:70px 0;border-top:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:32px}.section-head h2{font:600 clamp(1.8rem,4vw,2.8rem)/1.12 "Space Grotesk";letter-spacing:-.035em;margin:12px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;gap:16px}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}.card{background:linear-gradient(145deg,#121b30,#0e1425);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 12px 35px #00000012}.card h3{font:600 1.12rem "Space Grotesk";margin:14px 0 8px}.card p{color:var(--muted);font-size:.92rem;margin:0}.iconbox{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--cyan);background:#68e2e715;border:1px solid #68e2e72b}.iconbox.violet{color:var(--violet);background:#a78bfa14;border-color:#a78bfa30}.iconbox.green{color:var(--green);background:#75e0b012;border-color:#75e0b02b}.iconbox.orange{color:var(--orange);background:#ffbd7a12;border-color:#ffbd7a2b}.callout{border:1px solid #a78bfa42;background:linear-gradient(100deg,#a78bfa12,#69e2e808);padding:19px 21px;border-radius:15px;color:#d7def0}.callout strong{color:#fff}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch;margin-top:25px}.step{position:relative;padding:20px 15px;border:1px solid var(--line);background:#111a2e;border-radius:15px;min-height:160px}.step:not(:last-child):after{content:"";position:absolute;right:-13px;top:50%;width:13px;border-top:1px dashed #6ee0e1;z-index:2}.step .num{font: .72rem "DM Mono";color:var(--cyan)}.step h4{font:600 .96rem "Space Grotesk";margin:13px 0 7px}.step p{font-size:.8rem;color:var(--muted);margin:0}.step i{color:var(--cyan);width:21px;height:21px}.diagram{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#101a30,#0c1324);padding:25px;overflow:hidden}.diagram-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.diagram-title strong{font:600 1.05rem "Space Grotesk"}.diagram-title span{font:.7rem "DM Mono";color:var(--muted)}.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.flowbox{min-width:130px;text-align:center;padding:15px 13px;border-radius:13px;border:1px solid #6ee0e13b;background:#6ee0e10b}.flowbox.p{border-color:#a78bfa50;background:#a78bfa0d}.flowbox.g{border-color:#75e0b050;background:#75e0b00d}.flowbox b{display:block;font:600 .88rem "Space Grotesk";margin-top:7px}.flowbox small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}.arrow{color:var(--cyan);font-size:1.25rem}.branch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.branch .flowbox{min-width:0}.algo{display:flex;gap:14px;align-items:flex-start}.algo .iconbox{flex:0 0 42px}.tag{display:inline-block;font: .68rem "DM Mono";padding:4px 7px;border-radius:6px;margin-top:10px;color:var(--muted);background:#ffffff0a;border:1px solid var(--line)}.tag.primary{color:#8ce8e5;border-color:#6ee0e13b;background:#6ee0e10b}.metric-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.metric-list span{padding:7px 10px;border-radius:8px;background:#ffffff08;border:1px solid var(--line);font:.75rem "DM Mono";color:#c7d3e8}.code{font: .8rem/1.8 "DM Mono";color:#b8c8e6;background:#080e1b;border:1px solid var(--line);padding:16px;border-radius:12px;overflow:auto}.code .key{color:#75e0b0}.code .val{color:#f5c17b}.api{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.method{font: .7rem "DM Mono";color:var(--green);background:#75e0b012;padding:5px 8px;border-radius:6px;width:max-content}.api code{font:.82rem "DM Mono";color:#dce6fb}.api small{color:var(--muted);font-size:.78rem}.note{font-size:.8rem;color:var(--muted)}.footer{padding:38px 0 50px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer b{color:var(--text)}.reveal{opacity:0;transform:translateY(16px);transition:.65s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.grid.three{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}.step:after{display:none}.navlinks{display:none}}
+@media(max-width:580px){.wrap{width:min(100% - 28px,1160px)}.grid.three,.grid.two,.branch{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.hero h1{font-size:2.8rem}.api{grid-template-columns:78px 1fr}.api small{grid-column:2}.nav{height:64px}section{padding:54px 0}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#top"><span class="brandmark"><i data-lucide="boxes"></i></span> Vector<span style="color:var(--cyan)">DB</span> <span style="color:var(--muted);font-weight:500">/ C++</span></a>
+  <nav class="navlinks"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#hnsw">HNSW</a><a href="#rag">RAG Pipeline</a><a href="#api">API</a></nav>
+  <a class="btn" href="#architecture"><i data-lucide="workflow" size="16"></i> Explore system</a>
+</header>
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span> A from-scratch vector database implementation</div>
+    <h1><span class="grad">Meaning-based</span><br>search, built in C++.</h1>
+    <p>A compact vector database and Retrieval-Augmented Generation (RAG) system. It converts text into embeddings, indexes document chunks with an HNSW graph, retrieves relevant context, and uses a local language model to generate answers.</p>
+    <div class="actions">
+      <a class="btn primary" href="#rag"><i data-lucide="route" size="17"></i> See the pipeline</a>
+      <a class="btn" href="#hnsw"><i data-lucide="network" size="17"></i> Understand HNSW</a>
+    </div>
+    <div class="chips"><span class="chip">C++17</span><span class="chip">HNSW</span><span class="chip">Ollama</span><span class="chip">nomic-embed-text</span><span class="chip">llama3.2</span><span class="chip">RAG</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-top"><span>HNSW · GRAPH INDEX</span><span>CONCEPTUAL VIEW</span></div>
+    <svg class="graph" viewBox="0 0 520 330" role="img" aria-label="Illustration of a layered HNSW graph">
+      <g class="edge"><path d="M260 48 L130 135 L85 245 M260 48 L370 135 L430 245 M130 135 L260 135 L370 135 M85 245 L190 245 L300 245 L430 245 M130 135 L190 245 M370 135 L300 245 M260 135 L260 245"/></g>
+      <g class="edge hot"><path d="M260 48 L260 135 L300 245 M260 135 L370 135 L430 245"/></g>
+      <g><circle class="node purple" cx="260" cy="48" r="17"/><circle class="node" cx="130" cy="135" r="14"/><circle class="node active" cx="260" cy="135" r="16"/><circle class="node" cx="370" cy="135" r="14"/><circle class="node" cx="85" cy="245" r="13"/><circle class="node" cx="190" cy="245" r="13"/><circle class="node active" cx="300" cy="245" r="15"/><circle class="node" cx="430" cy="245" r="13"/></g>
+      <g><text x="286" y="52">Layer 2</text><text x="25" y="139">Layer 1</text><text x="398" y="139">Layer 1</text><text x="23" y="279">Layer 0</text><text x="398" y="279">Layer 0</text><text x="275" y="174" fill="#75e0b0">entry / route</text></g>
+    </svg>
+    <div class="legend"><span><i class="dot"></i> Graph node</span><span><i class="dot" style="background:var(--violet)"></i> Upper layer</span><span><i class="dot" style="background:var(--green)"></i> Search path</span></div>
+  </div>
+</div>
+
+<section id="overview"><div class="wrap">
+  <div class="section-head"><div class="mono">01 / Project overview</div><h2>From raw text to useful answers.</h2><p>The project combines a custom-built indexing layer with local model inference. The vector database is the retrieval engine; Ollama supplies the embedding and text-generation models.</p></div>
+  <div class="grid three">
+    <article class="card reveal"><div class="iconbox"><i data-lucide="file-text"></i></div><h3>Document ingestion</h3><p>Accepts a document title and text, splits the text into overlapping chunks, and prepares each chunk for semantic indexing.</p></article>
+    <article class="card reveal"><div class="iconbox violet"><i data-lucide="binary"></i></div><h3>Vector embeddings</h3><p>Ollama's <b>nomic-embed-text</b> model converts each text chunk and each user question into numerical vectors.</p></article>
+    <article class="card reveal"><div class="iconbox green"><i data-lucide="network"></i></div><h3>Similarity retrieval</h3><p>The document store uses cosine distance and an HNSW graph for approximate nearest-neighbour retrieval as the collection grows.</p></article>
+    <article class="card reveal"><div class="iconbox orange"><i data-lucide="brain-circuit"></i></div><h3>Answer generation</h3><p>Relevant chunks are assembled into a prompt and passed to the local <b>llama3.2</b> model through Ollama.</p></article>
+    <article class="card reveal"><div class="iconbox"><i data-lucide="server"></i></div><h3>C++ HTTP server</h3><p>A lightweight server built with <b>cpp-httplib</b> exposes endpoints for insertion, retrieval, asking questions, status, and demo operations.</p></article>
+    <article class="card reveal"><div class="iconbox violet"><i data-lucide="sliders-horizontal"></i></div><h3>Search experiments</h3><p>The demo vector index includes brute-force, KD-Tree, and HNSW implementations, plus benchmark and distance-metric options.</p></article>
+  </div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <div class="section-head"><div class="mono">02 / System architecture</div><h2>Two connected paths. One C++ backend.</h2><p>The application has a document/RAG path using real model embeddings and a separate demo vector-search path using fixed 16-dimensional sample vectors.</p></div>
+  <div class="diagram reveal">
+    <div class="diagram-title"><strong><i data-lucide="layers" style="vertical-align:-4px;color:var(--cyan)"></i> High-level architecture</strong><span>CONCEPTUAL SYSTEM MAP</span></div>
+    <div class="flow">
+      <div class="flowbox"><i data-lucide="monitor"></i><b>Web UI</b><small>index.html</small></div><span class="arrow">⇄</span>
+      <div class="flowbox"><i data-lucide="globe"></i><b>HTTP API</b><small>cpp-httplib · :8080</small></div><span class="arrow">⇄</span>
+      <div class="flowbox p"><i data-lucide="cpu"></i><b>C++ core</b><small>VectorDB + DocumentDB</small></div>
+    </div>
+    <div style="text-align:center;color:var(--muted);padding:14px 0 5px">C++ core branches into two workloads</div>
+    <div class="branch">
+      <div class="flowbox"><i data-lucide="chart-scatter"></i><b>Demo vector index</b><small>16D sample vectors · algorithm comparison</small></div>
+      <div class="flowbox p"><i data-lucide="file-search"></i><b>Document index</b><small>Ollama embeddings · HNSW retrieval</small></div>
+    </div>
+    <div class="branch">
+      <div class="flowbox"><b>Brute Force · KD-Tree · HNSW</b><small>Demo search and benchmark</small></div>
+      <div class="flowbox g"><b>Ollama service</b><small>nomic-embed-text + llama3.2</small></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px"><strong>Important distinction:</strong> the document/RAG index is the main semantic-search path. In <code>DocumentDB</code>, collections smaller than 10 chunks use the brute-force fallback; collections of 10 or more use HNSW. KD-Tree is implemented in the separate 16D demo index, not the document retrieval path.</div>
+</div></section>
+
+<section id="hnsw"><div class="wrap">
+  <div class="section-head"><div class="mono">03 / The indexing algorithm</div><h2>HNSW: a navigable graph for fast vector search.</h2><p>HNSW stands for <b>Hierarchical Navigable Small World</b>. Instead of comparing a query against every stored vector, it navigates a multi-layer proximity graph to find promising candidates.</p></div>
+  <div class="grid two">
+    <div class="card reveal"><div class="algo"><div class="iconbox"><i data-lucide="network"></i></div><div><h3>Layered graph structure</h3><p>Each vector is represented by a node. Nodes are connected to nearby nodes, and some nodes appear in upper layers to provide longer-range navigation.</p></div></div></div>
+    <div class="card reveal"><div class="algo"><div class="iconbox violet"><i data-lucide="signpost"></i></div><div><h3>Greedy navigation</h3><p>Search begins at an entry point in the upper layer, moves toward closer candidates, then descends layer by layer to refine the search.</p></div></div></div>
+    <div class="card reveal"><div class="algo"><div class="iconbox green"><i data-lucide="git-branch"></i></div><div><h3>Candidate exploration</h3><p>At layer 0, the search explores a wider candidate set controlled by <code>ef</code>, then returns the closest requested top-k results.</p></div></div></div>
+    <div class="card reveal"><div class="algo"><div class="iconbox orange"><i data-lucide="link-2"></i></div><div><h3>Incremental insertion</h3><p>New vectors receive a randomly selected maximum layer, connect to nearby nodes, and update reciprocal neighbour links.</p></div></div></div>
+  </div>
+  <div class="diagram reveal" style="margin-top:18px">
+    <div class="diagram-title"><strong>HNSW query journey</strong><span>SIMPLIFIED SEARCH FLOW</span></div>
+    <div class="pipeline" style="grid-template-columns:repeat(4,1fr)">
+      <div class="step"><span class="num">STEP 01</span><i data-lucide="target"></i><h4>Entry point</h4><p>Start from the graph's top-level entry node.</p></div>
+      <div class="step"><span class="num">STEP 02</span><i data-lucide="move-up-right"></i><h4>Upper layers</h4><p>Greedily move to closer neighbours at each upper layer.</p></div>
+      <div class="step"><span class="num">STEP 03</span><i data-lucide="search"></i><h4>Layer 0 search</h4><p>Explore candidates using the configured search breadth.</p></div>
+      <div class="step"><span class="num">STEP 04</span><i data-lucide="list-checks"></i><h4>Top-k results</h4><p>Return the closest matching vectors or chunks.</p></div>
+    </div>
+  </div>
+  <div class="grid three" style="margin-top:18px">
+    <div class="card"><div class="mono">M = 16</div><h3>Neighbour parameter</h3><p>Maximum neighbour count used for upper graph layers in this implementation.</p></div>
+    <div class="card"><div class="mono">M0 = 2 × M</div><h3>Base layer</h3><p>The base layer permits up to twice the upper-layer neighbour limit.</p></div>
+    <div class="card"><div class="mono">efBuild = 200</div><h3>Build exploration</h3><p>Candidate exploration breadth used while inserting nodes into the graph.</p></div>
+  </div>
+</div></section>
+
+<section id="rag"><div class="wrap">
+  <div class="section-head"><div class="mono">04 / Retrieval-Augmented Generation</div><h2>The complete question-answering pipeline.</h2><p>RAG grounds the model's response in text retrieved from documents supplied to the application. The system does not train a language model from scratch; it uses local pre-trained models through Ollama.</p></div>
+  <div class="diagram reveal">
+    <div class="diagram-title"><strong><i data-lucide="workflow" style="vertical-align:-4px;color:var(--cyan)"></i> Document ingestion pipeline</strong><span>POST /doc/insert</span></div>
+    <div class="pipeline">
+      <div class="step"><span class="num">01 · INPUT</span><i data-lucide="file-plus-2"></i><h4>Document text</h4><p>Receive a title and the document's text.</p></div>
+      <div class="step"><span class="num">02 · CHUNK</span><i data-lucide="scissors"></i><h4>Split into chunks</h4><p>Chunk size: 250 words; overlap: 30 words.</p></div>
+      <div class="step"><span class="num">03 · EMBED</span><i data-lucide="binary"></i><h4>Generate vectors</h4><p>Ollama creates an embedding for every chunk.</p></div>
+      <div class="step"><span class="num">04 · INDEX</span><i data-lucide="network"></i><h4>Build connections</h4><p>Store chunk data and insert its vector into the index.</p></div>
+      <div class="step"><span class="num">05 · READY</span><i data-lucide="database"></i><h4>Searchable store</h4><p>Keep text, title, ID, and embedding in memory.</p></div>
+    </div>
+  </div>
+  <div class="diagram reveal" style="margin-top:18px">
+    <div class="diagram-title"><strong><i data-lucide="message-circle-question" style="vertical-align:-4px;color:var(--violet)"></i> Question-to-answer pipeline</strong><span>POST /doc/ask</span></div>
+    <div class="pipeline">
+      <div class="step"><span class="num">01 · QUESTION</span><i data-lucide="message-square"></i><h4>User asks</h4><p>Receive a natural-language question and top-k value.</p></div>
+      <div class="step"><span class="num">02 · EMBED</span><i data-lucide="scan-search"></i><h4>Embed query</h4><p>Convert the question into a vector with nomic-embed-text.</p></div>
+      <div class="step"><span class="num">03 · RETRIEVE</span><i data-lucide="list-filter"></i><h4>Find context</h4><p>Use cosine distance and HNSW (or small-set fallback) to retrieve relevant chunks.</p></div>
+      <div class="step"><span class="num">04 · PROMPT</span><i data-lucide="file-code-2"></i><h4>Build context</h4><p>Combine retrieved text with the original question in a prompt.</p></div>
+      <div class="step"><span class="num">05 · GENERATE</span><i data-lucide="sparkles"></i><h4>Return answer</h4><p>llama3.2 generates a response; answer and contexts are returned.</p></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px"><strong>Why chunking?</strong> Long documents are divided into smaller, overlapping pieces so retrieval can select focused passages rather than passing an entire document to the language model. The configured chunking call uses 250-word chunks with 30-word overlap.</div>
+</div></section>
+
+<section id="distance"><div class="wrap">
+  <div class="section-head"><div class="mono">05 / Similarity measurement</div><h2>How does the database compare vectors?</h2><p>The demo vector database supports three distance metrics. The document retrieval implementation uses cosine distance.</p></div>
+  <div class="grid three">
+    <div class="card"><div class="iconbox"><i data-lucide="ruler"></i></div><h3>Euclidean distance</h3><p>Straight-line distance between two vectors. Smaller values mean the vectors are closer.</p><div class="tag">L2 DISTANCE</div></div>
+    <div class="card"><div class="iconbox violet"><i data-lucide="scan"></i></div><h3>Cosine distance</h3><p>Measures the difference in vector direction using 1 − cosine similarity. Used for document retrieval.</p><div class="tag primary">USED IN DOCUMENT SEARCH</div></div>
+    <div class="card"><div class="iconbox green"><i data-lucide="axis-3d"></i></div><h3>Manhattan distance</h3><p>Adds the absolute coordinate differences across vector dimensions.</p><div class="tag">L1 DISTANCE</div></div>
+  </div>
+  <div class="metric-list"><span>Demo vectors: 16 dimensions</span><span>Document vectors: dimension returned by Ollama</span><span>Document threshold: cosine distance ≤ 0.7</span><span>Default top-k: 3</span></div>
+</div></section>
+
+<section id="api"><div class="wrap">
+  <div class="section-head"><div class="mono">06 / Backend interface</div><h2>HTTP endpoints at a glance.</h2><p>The C++ server listens on port 8080 and exposes JSON endpoints for the web interface and direct API calls.</p></div>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Document & RAG endpoints</h3>
+      <div class="api"><span class="method">POST</span><code>/doc/insert</code><small>Chunk, embed, and index a document.</small></div>
+      <div class="api"><span class="method">POST</span><code>/doc/search</code><small>Retrieve matching chunks without generating an answer.</small></div>
+      <div class="api"><span class="method">POST</span><code>/doc/ask</code><small>Run the full RAG question-answering flow.</small></div>
+      <div class="api"><span class="method">GET</span><code>/doc/list</code><small>List indexed document chunks.</small></div>
+      <div class="api"><span class="method">DELETE</span><code>/doc/delete/:id</code><small>Remove a document chunk by ID.</small></div>
+      <div class="api"><span class="method">GET</span><code>/status</code><small>Check Ollama availability and model names.</small></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Demo vector endpoints</h3>
+      <div class="api"><span class="method">GET</span><code>/search</code><small>Search the 16D demo index.</small></div>
+      <div class="api"><span class="method">POST</span><code>/insert</code><small>Insert a demo vector item.</small></div>
+      <div class="api"><span class="method">GET</span><code>/items</code><small>List demo vector items.</small></div>
+      <div class="api"><span class="method">GET</span><code>/benchmark</code><small>Compare algorithm timings.</small></div>
+      <div class="api"><span class="method">GET</span><code>/hnsw-info</code><small>Inspect HNSW graph information.</small></div>
+      <div class="api"><span class="method">GET</span><code>/stats</code><small>Return demo index configuration.</small></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Example request · Ask a question</h3>
+    <pre class="code">POST /doc/ask
+Content-Type: application/json
+
+{
+  <span class="key">"question"</span>: <span class="val">"What does this document explain?"</span>,
+  <span class="key">"k"</span>: <span class="val">3</span>
+}</pre>
+    <p class="note" style="margin-top:12px">The response includes the generated answer, model name, retrieved context chunks, their distances, and the current document count.</p>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="section-head"><div class="mono">07 / Technology stack</div><h2>Small, focused, local-first stack.</h2></div>
+  <div class="grid three">
+    <div class="card"><div class="iconbox"><i data-lucide="code-2"></i></div><h3>C++17</h3><p>Core data structures, distance functions, HNSW graph, document store, and HTTP route handlers.</p></div>
+    <div class="card"><div class="iconbox violet"><i data-lucide="globe"></i></div><h3>cpp-httplib</h3><p>Single-header C++ HTTP library used to serve the API and the web interface.</p></div>
+    <div class="card"><div class="iconbox green"><i data-lucide="bot"></i></div><h3>Ollama</h3><p>Runs the embedding and generation models locally and exposes their HTTP API.</p></div>
+    <div class="card"><div class="iconbox orange"><i data-lucide="text-cursor-input"></i></div><h3>nomic-embed-text</h3><p>Transforms document chunks and questions into embedding vectors.</p></div>
+    <div class="card"><div class="iconbox"><i data-lucide="brain-circuit"></i></div><h3>llama3.2</h3><p>Local language model used to generate the final answer from the assembled prompt.</p></div>
+    <div class="card"><div class="iconbox violet"><i data-lucide="monitor"></i></div><h3>HTML · CSS · JavaScript</h3><p>Browser-based interface for interacting with the vector database and visualizing its capabilities.</p></div>
+  </div>
+</div></section>
+
+<section id="scope"><div class="wrap">
+  <div class="section-head"><div class="mono">08 / Scope & honest technical notes</div><h2>What this project does — and what it doesn't.</h2><p>A clear description of the implementation helps reviewers understand the engineering work without overstating its capabilities.</p></div>
+  <div class="grid two">
+    <div class="card"><div class="iconbox green"><i data-lucide="check-circle-2"></i></div><h3>Implemented</h3><p>Custom C++ vector and document stores; HNSW graph insertion and search; vector distance metrics; document chunking; Ollama embedding and generation integration; RAG endpoints; in-memory document management; demo search and benchmark endpoints.</p></div>
+    <div class="card"><div class="iconbox orange"><i data-lucide="info"></i></div><h3>Current boundaries</h3><p>Data is stored in memory and is not persistent across server restarts. The language model is pre-trained and called through Ollama; it is not trained from scratch here. HNSW search is approximate, and retrieval quality depends on the embeddings and indexed content.</p></div>
+  </div>
+  <div class="callout" style="margin-top:18px"><strong>Algorithm clarification:</strong> HNSW is the primary index for document retrieval when there are at least 10 chunks. For fewer than 10 chunks, the code uses a brute-force fallback. The separate demo index implements and benchmarks Brute Force, KD-Tree, and HNSW. This showcase distinguishes those roles rather than claiming that the other algorithms are absent from the codebase.</div>
+</div></section>
+</main>
+<footer class="wrap footer"><div><b>VectorDB in C++</b><br>Built to explore vector search, graph indexing, and RAG.</div><div>Project showcase · Technical overview<br><span style="color:#71809d">C++ · HNSW · Ollama · RAG</span></div></footer>
+<script>
+if (window.lucide) lucide.createIcons();
+const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
